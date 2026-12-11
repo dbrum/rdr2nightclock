@@ -26,7 +26,7 @@ Serve `web/` from the repository root with `npm run serve`. Run `npm test` with 
 
 Keep browser calculations in `web/clock.js` aligned with `Sources/GameClock.swift`. Check the day/night boundaries, midnight, both formats, matching/reset, saved preferences, compact/expanded views, narrow layouts, floating mode, and offline reload after UI or service-worker changes.
 
-The service worker caches all app assets. **Bump `VERSION` in `web/sw.js` whenever cached files change**, otherwise existing users can retain old assets. For local development, Chrome DevTools → Application → Service Workers provides update/unregister controls. Clearing site data also clears calibration.
+The service worker caches all app assets. **Bump the version suffix in `web/sw.js`'s `CACHE` name whenever cached files change**, otherwise existing users can retain old assets. For local development, Chrome DevTools → Application → Service Workers provides update/unregister controls. Clearing site data also clears calibration.
 
 ## Self-host or deploy
 
