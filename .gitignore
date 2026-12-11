@@ -1,0 +1,21 @@
+# Generated outputs and local design exploration
+/build/
+/dist/
+/designs/
+.DS_Store
+
+# Local developer settings and credentials
+.env
+.env.*
+*.p12
+*.p8
+*.key
+*.pem
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+xcuserdata/
+*.xcuserstate
