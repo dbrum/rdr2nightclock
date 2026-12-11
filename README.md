@@ -22,9 +22,9 @@ A PWA installs through the browser, so there is no separate `.exe` or `.dmg` for
 
 The [release downloads](https://github.com/dbrum/rdr2nightclock/releases/latest) also include **RDR2-ToD-1.1.0-universal-preview.dmg** for macOS 14 or later, with Apple Silicon and Intel binaries.
 
-**This native preview is ad-hoc signed and is not notarized by Apple.** Downloaded copies may be blocked by Gatekeeper. Use the Chrome app for the straightforward public install; do not disable macOS security protections for the preview. A Developer ID signed and notarized native installer is still pending.
+**This native preview is ad-hoc signed and is not notarized by Apple.** Downloaded copies may be blocked by Gatekeeper. If you trust the download and choose to run it, launch it once, then use **System Settings → Privacy & Security → Open Anyway**. Follow the [macOS installation and launch instructions](docs/MACOS.md) and [Apple’s official guidance](https://support.apple.com/en-us/102445). A Developer ID signed and notarized native installer is still pending.
 
-For a locally built native app, drag it to Applications, then launch it. It runs in the menu bar without a Dock icon. It is a desktop companion, not an entry in macOS's Add Widgets gallery.
+Drag the native app to Applications, then launch it. It runs in the menu bar without a Dock icon. It is a desktop companion, not an entry in macOS's Add Widgets gallery.
 
 ## Features
 

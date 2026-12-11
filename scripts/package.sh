@@ -19,6 +19,7 @@ STAGING=$(mktemp -d "$PWD/build/dmg.XXXXXX")
 trap 'rm -rf "$STAGING"' EXIT
 ditto "$APP" "$STAGING/RDR2 ToD.app"
 ln -s /Applications "$STAGING/Applications"
+cp docs/MACOS.md "$STAGING/macOS Installation.md"
 cat > "$STAGING/Install.txt" <<'INSTALL'
 RDR2 ToD — Time of Day
 
@@ -27,6 +28,9 @@ Requires macOS 14 or later. Universal app for Apple Silicon and Intel.
 1. Drag RDR2 ToD.app to Applications. If replacing an older version, quit it first.
 2. Eject this disk image.
 3. Open RDR2 ToD from Applications.
+
+If macOS blocks this preview, see macOS Installation.md on this disk for the
+per-app Open Anyway steps and links to Apple's official guidance.
 
 The clock appears on the desktop and in the menu bar as “ToD”.
 Click the time to expand or collapse. Drag Current In Game Time to move it.
@@ -50,8 +54,10 @@ if [[ "$MODE" == preview ]]; then
   cat > "$STAGING/PREVIEW — NOT NOTARIZED.txt" <<'NOTICE'
 This is a development preview, locally signed without an Apple Developer ID.
 It is not a finished public release and has not been notarized by Apple.
-Downloaded copies may be blocked by Gatekeeper. Do not disable macOS security
-protections to install this preview. Use the Chrome app for a public install:
+Downloaded copies may be blocked by Gatekeeper. If you trust the download
+and choose to run it, see macOS Installation.md for the per-app Open Anyway
+procedure. Apple's official guidance: https://support.apple.com/en-us/102445
+The Chrome app is also available:
 https://dbrum.github.io/rdr2nightclock/
 Or build the native app locally for development.
 NOTICE

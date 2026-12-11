@@ -22,7 +22,7 @@ bash scripts/build.sh
 bash scripts/package.sh preview
 ```
 
-The DMG in `dist/` includes the app, an Applications shortcut, installation instructions, and an explicit preview notice. It may be shared only as an explicitly labeled, unnotarized preview. The Chrome PWA is the recommended public install while native signing is pending. Its adjacent SHA-256 file can be checked from the same directory with `shasum -a 256 -c FILE.sha256`.
+The DMG in `dist/` includes the app, an Applications shortcut, installation instructions, and an explicit preview notice. It may be shared only as an explicitly labeled, unnotarized preview. The Chrome PWA is the recommended public install while native signing is pending. See [macOS installation and launch instructions](MACOS.md) for the per-app **Open Anyway** procedure. The package includes this guide as `macOS Installation.md`. Its adjacent SHA-256 file can be checked from the same directory with `shasum -a 256 -c FILE.sha256`.
 
 ## Signed native public release
 
