@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "RDR2 ToD — Red Dead Online Clock",
+  "short_name": "RDR2 ToD",
+  "description": "Live Red Dead Online game time, day/night countdowns, and session calibration.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101310",
+  "theme_color": "#181b18",
+  "categories": ["utilities", "games"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#181b18">
+  <meta name="description" content="A live Red Dead Online clock with a day/night timeline, countdown, and session matching. Install from Chrome and use offline.">
+  <title>RDR2 ToD · Red Dead Online Clock</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="RDR2 ToD home"><img src="./icons/icon-192.png" width="38" height="38" alt=""><span>RDR2 ToD<small>TIME OF DAY</small></span></a>
+    <nav aria-label="App links"><a href="https://github.com/dbrum/rdr2nightclock" target="_blank" rel="noopener">GitHub</a><button id="install-button" class="button button-gold">Install app</button></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title"><p class="eyebrow">RED DEAD ONLINE</p><h1 id="page-title">Keep an eye on the night.</h1><p>Game time, at a glance. On your desktop or right here.</p></section>
+    <div id="clock-slot">
+      <article class="clock" id="clock" aria-label="Red Dead Online clock">
+        <div class="clock-top">
+          <div class="readout"><p class="clock-label">Current In Game Time</p><div class="time-line"><time id="game-time">--:--</time><span id="meridiem"></span></div></div>
+          <div class="clock-side"><span id="phase-chip" class="phase-chip">Community time</span><button id="view-button" class="icon-button" aria-expanded="true" aria-controls="clock-details" aria-label="Collapse clock" title="Collapse clock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+        </div>
+        <p id="compact-countdown" class="compact-countdown" hidden></p>
+        <div id="clock-details">
+          <div class="transition"><span id="boundary">22:00 · Night begins</span><span class="counter"><span id="countdown-label">Countdown to night</span><strong id="countdown">--:--</strong></span></div>
+          <div class="timeline" role="img" aria-label="24-hour timeline; night from 22:00 to 05:00" id="timeline"><div class="night-early"></div><div class="night-late"></div><div id="time-marker"></div></div>
+          <div class="timeline-labels" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+          <div class="clock-footer"><div class="source"><span id="source-label">Community clock</span><button id="reset-button" class="text-button" hidden>Reset</button></div><button id="match-button" class="text-button gold">Match my game</button></div>
+        </div>
+      </article>
+    </div>
+    <div class="toolbar" aria-label="Clock preferences"><label class="switch-label"><input id="format-toggle" type="checkbox"><span class="switch" aria-hidden="true"></span>24-hour time</label><button id="float-button" class="button button-quiet" hidden>Float clock</button><span id="offline-status" class="offline-status" role="status">Preparing offline mode…</span></div>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <section class="field-notes" aria-label="Clock information"><div><h2>One game day. 48 real minutes.</h2><p>The countdown shows real time remaining until night or day—not your local wall clock. Night follows the community map’s 22:00–05:00 window.</p></div><div><h2>Your session, your clock.</h2><p>If the time differs in your game, use <strong>Match my game</strong>. Your settings stay in this browser. No account or game connection is needed.</p></div></section>
+    <footer class="site-footer"><a href="https://github.com/dbrum/rdr2nightclock/releases/latest" target="_blank" rel="noopener">Downloads &amp; release notes</a><span>Independent companion. Not affiliated with Rockstar Games.</span></footer>
+  </main>
+  <dialog id="match-dialog" aria-labelledby="match-title"><form id="match-form" novalidate><h2 id="match-title">Match your game time</h2><p>Enter the time shown in Red Dead Online.</p><label for="match-input">Game time · 24-hour format</label><input id="match-input" name="time" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="21:40" aria-describedby="match-help match-error" required><p id="match-help" class="dialog-help">Press Match time as that minute begins in your game.</p><p id="match-error" class="error" role="alert" hidden>Use a time from 00:00 to 23:59, such as 21:40.</p><div class="dialog-actions"><button type="button" id="cancel-match" class="button button-quiet">Cancel</button><button type="submit" class="button button-gold">Match time</button></div></form></dialog>
+  <dialog id="install-dialog" aria-labelledby="install-title"><h2 id="install-title">Install RDR2 ToD</h2><p>In Chrome or Edge, choose the install icon in the address bar, or the browser menu’s option to install this page as an app.</p><p>It opens in its own window and works offline after the first successful load. No separate installer is needed.</p><div class="dialog-actions"><button id="close-install" class="button button-gold">Got it</button></div></dialog>
+  <noscript><p class="notice">JavaScript is needed to run the live clock.</p></noscript>
+</body>
+</html>

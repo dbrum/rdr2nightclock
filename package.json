@@ -1,0 +1,12 @@
+{
+  "name": "rdr2nightclock",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Red Dead Online game-time clock for Chrome and macOS",
+  "scripts": {
+    "test": "node --test Tests/web-*.test.mjs",
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1 --directory web"
+  },
+  "engines": { "node": ">=20" }
+}

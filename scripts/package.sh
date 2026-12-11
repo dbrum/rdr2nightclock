@@ -29,7 +29,7 @@ Requires macOS 14 or later. Universal app for Apple Silicon and Intel.
 3. Open RDR2 ToD from Applications.
 
 The clock appears on the desktop and in the menu bar as “ToD”.
-Click the time to expand or collapse. Drag the app-name label to move it.
+Click the time to expand or collapse. Drag Current In Game Time to move it.
 The expanded view offers Keep on Top, settings, and Match my game.
 Launch at Login is optional and can be enabled from the settings menu.
 Use the ToD menu to quit or restore a hidden clock.
@@ -51,7 +51,9 @@ if [[ "$MODE" == preview ]]; then
 This is a development preview, locally signed without an Apple Developer ID.
 It is not a finished public release and has not been notarized by Apple.
 Downloaded copies may be blocked by Gatekeeper. Do not disable macOS security
-protections to install this preview. Use the locally built app for development.
+protections to install this preview. Use the Chrome app for a public install:
+https://dbrum.github.io/rdr2nightclock/
+Or build the native app locally for development.
 NOTICE
 fi
 DMG="$PWD/dist/RDR2-ToD-$VERSION-universal-$MODE.dmg"

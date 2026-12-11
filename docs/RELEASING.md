@@ -1,5 +1,20 @@
 # Packaging and releases
 
+## Chrome PWA and downloadable web package
+
+The live app is https://dbrum.github.io/rdr2nightclock/. Pushes to `main` run web tests and deploy `web/` through GitHub Pages. PWA installation uses the browser; no native binary is needed.
+
+For a versioned download:
+
+```sh
+npm test
+bash scripts/package-web.sh
+```
+
+Publish the web ZIP and checksum from `dist/` as GitHub Release assets. Keep `package.json`, the service-worker cache version, and native `Info.plist` versions aligned for combined releases. Always bump the worker cache version when cached assets change. See [web setup](WEB.md) for hosting and installation.
+
+## Native preview binary
+
 Build and package a development preview:
 
 ```sh
@@ -7,9 +22,9 @@ bash scripts/build.sh
 bash scripts/package.sh preview
 ```
 
-The DMG in `dist/` includes the app, an Applications shortcut, installation instructions, and an explicit preview notice. It is not a notarized public release. Its adjacent SHA-256 file can be checked from the same directory with `shasum -a 256 -c FILE.sha256`.
+The DMG in `dist/` includes the app, an Applications shortcut, installation instructions, and an explicit preview notice. It may be shared only as an explicitly labeled, unnotarized preview. The Chrome PWA is the recommended public install while native signing is pending. Its adjacent SHA-256 file can be checked from the same directory with `shasum -a 256 -c FILE.sha256`.
 
-## Signed public release
+## Signed native public release
 
 Prerequisites:
 

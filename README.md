@@ -1,59 +1,53 @@
 # rdr2nightclock
 
-**RDR2 ToD (Time of Day)** is a lightweight macOS desktop and menu-bar clock for **Red Dead Online**. Check the current game time, follow the day/night cycle, and see how long remains until the next transition.
+**RDR2 ToD (Time of Day)** is a Red Dead Online clock for Chrome and macOS. See **Current In Game Time**, follow the day/night cycle, and check the **Countdown to night** (or day during the night window).
 
-![Compact desktop clock](docs/images/compact.png)
+**[Open and install the web app](https://dbrum.github.io/rdr2nightclock/)** · **[Download packages](https://github.com/dbrum/rdr2nightclock/releases/latest)**
+
+## Install
+
+### Chrome app — macOS, Windows, and Linux
+
+1. Open **[RDR2 ToD](https://dbrum.github.io/rdr2nightclock/)** in desktop Chrome.
+2. Click **Install app** and confirm Chrome's installation prompt. If the prompt is unavailable, use Chrome's address-bar install icon or its menu: **Cast, save, and share → Install page as app**. Menu wording may vary by browser version.
+3. Launch RDR2 ToD from your applications or Start menu. It opens in its own window.
+
+Wait for **Ready for offline use** on the first visit. After that, the clock can reopen without a connection, provided the browser retains its site data. No game login or account is needed.
+
+Use **Float clock** in supported desktop Chrome/Edge versions to keep a small clock above other windows. Keep the parent app open while it floats. The web app also works in a normal browser tab without installation.
+
+A PWA installs through the browser, so there is no separate `.exe` or `.dmg` for this version. The release's **web ZIP** contains the static app for local use or self-hosting; see [web setup](docs/WEB.md).
+
+### Native macOS app — preview binary
+
+The [release downloads](https://github.com/dbrum/rdr2nightclock/releases/latest) also include **RDR2-ToD-1.1.0-universal-preview.dmg** for macOS 14 or later, with Apple Silicon and Intel binaries.
+
+**This native preview is ad-hoc signed and is not notarized by Apple.** Downloaded copies may be blocked by Gatekeeper. Use the Chrome app for the straightforward public install; do not disable macOS security protections for the preview. A Developer ID signed and notarized native installer is still pending.
+
+For a locally built native app, drag it to Applications, then launch it. It runs in the menu bar without a Dock icon. It is a desktop companion, not an entry in macOS's Add Widgets gallery.
 
 ## Features
 
-- Compact Trail Strip that expands into a 24-hour timeline.
-- Current in-game time in 12- or 24-hour format.
-- Countdown to night, switching to a countdown to day during the night window.
-- Movable desktop clock with an optional Keep on Top setting.
-- Live menu-bar clock, even when the desktop strip is hidden.
-- Session matching when your game's time differs from community time.
-- Saved position and preferences, with optional Launch at Login.
-- Offline clock operation: no game login, telemetry, or server required.
+| Feature | Chrome PWA | Native macOS |
+| --- | --- | --- |
+| Live 12/24-hour game time and day/night countdown | Yes | Yes |
+| Compact Trail Strip and expanded 24-hour timeline | Yes | Yes |
+| Session matching and saved preferences | Yes, per browser profile | Yes, on your Mac |
+| Offline operation | After the initial online visit | Yes |
+| Clock above other windows | Float clock in supported browsers | Keep on Top |
+| Menu-bar clock and Launch at Login | No | Yes |
 
-![Expanded clock and night countdown](docs/images/expanded.png)
+![Native compact desktop clock](docs/images/compact.png)
 
-## Project status
-
-The native macOS app is implemented and builds for **Apple Silicon and Intel**, targeting **macOS 14 or later**. Signing and notarization for a public installer are still pending. This repository currently provides source and build scripts; it does not yet offer a notarized download.
-
-A Chrome-installable web app (PWA) is planned but **not implemented**. The current app is a live desktop companion, not a WidgetKit extension in macOS's Add Widgets gallery.
-
-## Build and run
-
-You need a Mac with Xcode or the Xcode command line tools installed and a Swift compiler supporting Swift 6. No third-party packages are required.
-
-```sh
-git clone https://github.com/dbrum/rdr2nightclock.git
-cd rdr2nightclock
-bash scripts/test.sh
-bash scripts/build.sh
-open "build/RDR2 ToD.app"
-```
-
-The build produces a universal app at `build/RDR2 ToD.app`. The default build uses a local ad-hoc signature with hardened runtime enabled. For personal use, copy the locally built app into Applications or your user Applications folder.
-
-See [packaging and releases](docs/RELEASING.md) for preview DMGs and the Developer ID signing/notarization workflow. Generated apps, installers, signing credentials, and local preferences are excluded from Git.
+![Native expanded clock and night countdown](docs/images/expanded.png)
 
 ## Using the clock
 
-1. Click the time or chevron to expand or collapse the strip.
-2. Drag the **Current In Game Time** label or empty header area to move it.
-3. Use the pin in the expanded view to keep the clock above other windows.
-4. Open settings to change the time format, hide the desktop strip, or enable Launch at Login.
-5. Use the **ToD** menu-bar item to restore a hidden clock or quit the app. There is no Dock icon while it runs.
+Use the chevron to expand or collapse the clock, and the **24-hour time** option to change its format. The countdown measures **real-world time remaining until the next game-time boundary**. It is not your local wall clock.
 
-The countdown is elapsed **real-world time remaining until the next game-time boundary**, not your local wall clock. The app does not currently display local time.
+If your game differs, choose **Match my game**, enter its time in 24-hour format, and press **Match time** as that minute begins. Matching is approximate because one game minute lasts two real seconds. **Matched to your session** stays visible until you choose **Reset**. Calibration persists across restarts; native and web settings are separate.
 
-### Match your session
-
-Choose **Match my game**, enter the time shown in Red Dead Online using 24-hour format, and press **Match time** as that minute begins. The clock continues at the game's 30× rate. Matching is approximate because a game minute lasts only two real seconds.
-
-The **Matched to your session** indicator stays visible until you choose **Reset** or **Reset to Community Clock**. Calibration persists across app restarts.
+In the native app, drag the **Current In Game Time** label or empty header area to move the clock. Use its pin to keep it on top, settings for Launch at Login, and the **ToD** menu-bar item to restore a hidden clock or quit.
 
 ## How it works
 
@@ -63,40 +57,60 @@ The clock follows the community formula used by [Jean Ropke's RDO Map](https://g
 gameSeconds = positiveModulo(unixSeconds × 30 + calibrationOffset, 86400)
 ```
 
-- One game minute = two real seconds.
-- One game day = 48 real minutes.
+- One game minute = two real seconds; one game day = 48 real minutes.
 - The community map's night window is **22:00–05:00**.
-- The timeline marker and countdown are calculated from the system clock, rather than accumulated timer ticks.
+- The timeline and countdown use your system clock, avoiding accumulated timer drift.
 
-Your Mac's timezone does not affect the game clock, but its system date and time must be correct. The app estimates free-roam time; it does not read the game or connect to Rockstar. Missions and desynchronized sessions may differ. The day/night indicator is not a weather or exact sunrise prediction.
+Your timezone does not affect game time, but your device's date and time must be correct. The app estimates free-roam time; it does not read the game or connect to Rockstar. Missions and desynchronized sessions may differ. The night indicator is not a weather or exact sunrise prediction. Browsers may pause hidden tabs; the time recalculates when they resume.
 
-## Development
+## Develop locally
+
+```sh
+git clone https://github.com/dbrum/rdr2nightclock.git
+cd rdr2nightclock
+```
+
+### Web app
+
+Node.js 20+ runs the tests; Python 3 serves the app. There are no npm dependencies or build steps.
+
+```sh
+npm test
+npm run serve
+# Open http://127.0.0.1:8080
+```
+
+See [web development and hosting](docs/WEB.md) for offline caching, updates, and packaging.
+
+### Native macOS
+
+Requires Xcode or command line tools with a Swift 6-capable compiler.
+
+```sh
+bash scripts/test.sh
+bash scripts/build.sh
+open "build/RDR2 ToD.app"
+```
+
+The build produces a universal app with a local ad-hoc signature and hardened runtime. See [packaging and releases](docs/RELEASING.md) for preview DMGs and the Developer ID signing/notarization workflow.
 
 | Path | Purpose |
 | --- | --- |
-| `Sources/GameClock.swift` | Time conversion, day/night boundaries, input parsing, and calibration |
-| `Sources/ClockView.swift` | Compact and expanded SwiftUI interface |
-| `Sources/App.swift` | AppKit window, menu bar, persistence, login items, and wake handling |
-| `Tests/GameClockTests.swift` | Clock rate, rollover, calibration, parsing, and boundary checks |
-| `scripts/build.sh` | Universal build, generated app icon, and code signing |
-| `scripts/package.sh` | Preview or release-candidate DMG packaging |
-| `scripts/release.sh` | Developer ID signing, notarization, stapling, and release checks |
+| `web/` | Installable PWA, responsive UI, manifest, and offline service worker |
+| `web/clock.js` | Browser clock calculations and preference validation |
+| `Sources/GameClock.swift` | Native clock calculations and calibration |
+| `Sources/ClockView.swift` | Native SwiftUI interface |
+| `Sources/App.swift` | Native window, menu bar, persistence, and login items |
+| `Tests/` | Native and web clock tests, offline and manifest checks |
+| `.github/workflows/` | Native build checks and tested GitHub Pages deployment |
+| `scripts/` | Native build/signing and web/native packaging |
 
-Render sample screenshots without changing saved settings:
-
-```sh
-"build/RDR2 ToD.app/Contents/MacOS/RDR2ToD" --snapshot "$PWD/build/compact.png"
-"build/RDR2 ToD.app/Contents/MacOS/RDR2ToD" --snapshot "$PWD/build/expanded.png" --expanded
-```
-
-The app's bundle identifier is `com.dbrum.rdr2tod`. It migrates preferences from the earlier prototype on first launch.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development and bug-report guidance.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and bug reports.
 
 ## Privacy and attribution
 
-Settings stay on your Mac. Clock operation makes no network requests. Choosing **Community Map** in About opens the external RDO Map website in your browser. Enabling Launch at Login uses macOS Service Management.
+The web app downloads static files from GitHub Pages and caches them locally. Hosting providers receive ordinary web requests; the app adds no analytics, accounts, or telemetry. Calibration and preferences stay in your browser's local storage. Clearing site data removes those settings and offline files. Links to GitHub open external pages.
 
-This is an independent companion project, not affiliated with or endorsed by Rockstar Games. Red Dead Redemption 2 and Red Dead Online belong to their respective owners. No game artwork or game files are included.
+The native app stores settings on your Mac and makes no network requests for clock operation. **Community Map** in About opens an external website. Launch at Login uses macOS Service Management.
 
-No project license has been selected yet.
+This independent companion is not affiliated with or endorsed by Rockstar Games. Red Dead Redemption 2 and Red Dead Online belong to their respective owners. No game artwork or game files are included. No project license has been selected yet.
